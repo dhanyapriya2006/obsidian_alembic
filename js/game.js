@@ -25,6 +25,7 @@ OA.Game = {
   bridgesBuilt: 0,
   totalBridgesBuilt: 0,
   nextBlockUid: 1,
+  bestTimes: {},
 
   // Screen shake
   shakeTimer: 0,
@@ -51,6 +52,7 @@ OA.Game = {
     OA.Background.init();
     OA.Input.init(this.canvas);
     OA.UI.init(this);
+    this._loadBestTimes();
 
     // Wire Input Callbacks
     OA.Input.callbacks.onPauseToggle = () => {
@@ -547,6 +549,7 @@ OA.Game = {
 
         // Check if ALL targets for this level are condensed!
         if (this.vapors.every((v) => v.delivered)) {
+          this._recordBestTime(this.levelIndex, this.levelTime);
           this.totalRunTime += this.levelTime;
           if (this.levelIndex + 1 < OA.Levels.length) {
             OA.Audio.playLevelComplete();
@@ -562,6 +565,28 @@ OA.Game = {
     }
 
     OA.UI.updateHUD(this);
+  },
+
+  _loadBestTimes() {
+    try {
+      const raw = localStorage.getItem("obsidian_alembic_best_times");
+      if (raw) this.bestTimes = JSON.parse(raw) || {};
+    } catch (_) {
+      this.bestTimes = {};
+    }
+  },
+
+  _recordBestTime(levelIdx, seconds) {
+    const key = `lvl_${levelIdx}`;
+    const prev = this.bestTimes[key];
+    if (prev === undefined || seconds < prev) {
+      this.bestTimes[key] = seconds;
+      try {
+        localStorage.setItem("obsidian_alembic_best_times", JSON.stringify(this.bestTimes));
+      } catch (_) {}
+      return true;
+    }
+    return false;
   },
 
   loop(now) {

@@ -182,10 +182,12 @@ OA.UI = {
   },
 
   populateLevelComplete(game) {
+    const best = game.bestTimes[`lvl_${game.levelIndex}`];
+    const bestSuffix = best !== undefined ? ` Best: ${OA.Utils.formatTime(best)}.` : "";
     this.els.lvlCompleteSub.textContent =
       game.levelIndex === 0
-        ? "Cyan vapor condensed cleanly into a pure elixir! Ready for the split-lane quarry?"
-        : "Both volatile vapor fractions stabilized!";
+        ? `Cyan vapor condensed cleanly into a pure elixir!${bestSuffix} Ready for the split-lane quarry?`
+        : `Both volatile vapor fractions stabilized!${bestSuffix}`;
     this.els.statLvlTime.textContent = OA.Utils.formatTime(game.levelTime);
     this.els.statLvlHeat.textContent = `${OA.Utils.heatToCelsius(game.peakHeat)}°C`;
     this.els.statLvlBridges.textContent = String(game.bridgesBuilt);
