@@ -37,6 +37,13 @@ OA.Renderer = {
       lava.draw(ctx, time);
     }
 
+    // Subtle rising volcanic glow band along the bottom chasm edge
+    const mist = ctx.createLinearGradient(0, H - 108, 0, H);
+    mist.addColorStop(0, "rgba(255, 92, 28, 0)");
+    mist.addColorStop(1, "rgba(255, 72, 24, 0.14)");
+    ctx.fillStyle = mist;
+    ctx.fillRect(0, H - 108, W, 108);
+
     // 4. Platforms (Obsidian & Shattering Glass)
     for (const p of game.platforms) {
       p.draw(ctx, time);
