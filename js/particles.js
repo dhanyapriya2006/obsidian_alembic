@@ -128,5 +128,118 @@ OA.Particles = {
       ctx.fillText(pop.text, pop.x, pop.y);
       ctx.restore();
     }
+  },
+
+  burst(x, y, color, count = 16, speed = 180, shape = "diamond") {
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + OA.Utils.rand(-0.25, 0.25);
+      const spd = OA.Utils.rand(speed * 0.4, speed);
+      this.spawn({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        size: OA.Utils.rand(3, 6.5),
+        endSize: 0.4,
+        color,
+        life: OA.Utils.rand(0.32, 0.65),
+        shape,
+        glow: true,
+        gravity: shape === "shard" ? 420 : 40
+      });
+    }
+  },
+
+  steamVent(x, y, count = 26) {
+    for (let i = 0; i < count; i++) {
+      this.spawn({
+        x: x + OA.Utils.rand(-18, 18),
+        y: y + OA.Utils.rand(-8, 4),
+        vx: OA.Utils.rand(-65, 65),
+        vy: OA.Utils.rand(-210, -85),
+        size: OA.Utils.rand(6, 13),
+        endSize: OA.Utils.rand(20, 30),
+        color: i % 3 === 0 ? "#8cf6ff" : "#d8f4ff",
+        alpha: 0.55,
+        life: OA.Utils.rand(0.55, 1.05),
+        shape: "circle",
+        glow: true
+      });
+    }
+  },
+
+  glassShatter(x, y, w) {
+    for (let i = 0; i < 22; i++) {
+      this.spawn({
+        x: x + OA.Utils.rand(4, w - 4),
+        y: y + OA.Utils.rand(0, 14),
+        vx: OA.Utils.rand(-110, 110),
+        vy: OA.Utils.rand(-120, 40),
+        size: OA.Utils.rand(5, 10),
+        endSize: 1,
+        color: i % 2 === 0 ? "#8eefff" : "#d9f9ff",
+        alpha: 0.85,
+        life: OA.Utils.rand(0.55, 0.95),
+        gravity: 640,
+        shape: "shard",
+        rotation: OA.Utils.rand(0, Math.PI * 2),
+        vRot: OA.Utils.rand(-10, 10),
+        glow: true
+      });
+    }
+  },
+
+  polaritySparks(x, y, colorA, colorB, count = 18) {
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = OA.Utils.rand(90, 260);
+      this.spawn({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        size: OA.Utils.rand(3, 5.5),
+        endSize: 0.5,
+        color: i % 2 === 0 ? colorA : colorB,
+        life: OA.Utils.rand(0.24, 0.48),
+        shape: "diamond",
+        glow: true
+      });
+    }
+  },
+
+  lavaSplash(x, y, count = 16) {
+    for (let i = 0; i < count; i++) {
+      this.spawn({
+        x: x + OA.Utils.rand(-12, 12),
+        y,
+        vx: OA.Utils.rand(-140, 140),
+        vy: OA.Utils.rand(-340, -120),
+        size: OA.Utils.rand(3.5, 7),
+        endSize: 1,
+        color: i % 3 === 0 ? "#fff09c" : i % 2 === 0 ? "#ff922e" : "#ff421c",
+        life: OA.Utils.rand(0.45, 0.8),
+        gravity: 780,
+        shape: "circle",
+        glow: true
+      });
+    }
+  },
+
+  jumpDust(x, y) {
+    for (let i = 0; i < 8; i++) {
+      this.spawn({
+        x: x + OA.Utils.rand(-10, 10),
+        y,
+        vx: OA.Utils.rand(-60, 60),
+        vy: OA.Utils.rand(-35, -5),
+        size: OA.Utils.rand(3, 5.5),
+        endSize: 9,
+        color: "#8e73bf",
+        alpha: 0.45,
+        life: OA.Utils.rand(0.22, 0.38),
+        shape: "circle"
+      });
+    }
   }
 };
