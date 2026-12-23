@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OBSIDIAN ALEMBIC — Volcanic Glass Quarry Arcade</title>
+  <meta name="description" content="A dark-fantasy 2D HTML5 Canvas arcade game. Connect opposite polarity blocks to bridge volcanic chasms, collect volatile vapor fractions, and condense pure elixirs before the alembic overheats." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/effects.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Responsive Game Stage -->
+    <div id="stage" class="game-stage">
+      <canvas id="gameCanvas" width="1280" height="720" aria-label="Obsidian Alembic Game Canvas"></canvas>
+
+      <!-- Active Gameplay HUD -->
+      <header id="hud" class="hud hidden" aria-live="polite">
+        <div class="hud-group hud-left">
+          <div class="hud-card level-card">
+            <span class="hud-label">LEVEL</span>
+            <span id="hudLevel" class="hud-value">1 · BEGINNER</span>
+          </div>
+          <div class="hud-card elixir-card">
+            <span class="hud-label">ELIXIRS</span>
+            <div class="elixir-row">
+              <div id="hudElixirIcons" class="elixir-icons"></div>
+              <span id="hudElixirText" class="hud-value">0 / 1</span>
+            </div>
+          </div>
+          <div class="hud-card carry-card" id="hudCarryCard">
+            <span class="hud-label">VIAL</span>
+            <span id="hudCarryText" class="hud-value carry-empty">EMPTY</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <div class="hud-card heat-card" id="hudHeatCard">
+            <div class="heat-header">
+              <span class="hud-label">FLASK TEMP</span>
+              <span id="hudHeatText" class="hud-value heat-safe">20°C</span>
+            </div>
+            <div class="heat-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+              <div id="hudHeatFill" class="heat-bar-fill" style="width: 20%;"></div>
+              <div class="heat-tick" style="left: 50%;"></div>
+              <div class="heat-tick danger-tick" style="left: 78%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-right">
+          <div class="hud-card lives-card">
+            <span class="hud-label">LIVES</span>
+            <div id="hudLives" class="lives-row" aria-label="Lives remaining"></div>
+          </div>
+          <div class="hud-card timer-card">
+            <span class="hud-label">TIME</span>
+            <span id="hudTimer" class="hud-value mono">00:00</span>
+          </div>
+          <div class="hud-actions">
+            <button id="btnMute" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+            <button id="btnRestartHud" class="icon-btn" title="Restart Level (R)" aria-label="Restart Level">↻</button>
+            <button id="btnPause" class="icon-btn" title="Pause Game (ESC)" aria-label="Pause Game">⏸</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Always-visible compact controls bar during play -->
+      <footer id="controlsBar" class="controls-bar hidden">
+        <span class="ctrl-chip"><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> Move</span>
+        <span class="ctrl-chip"><kbd>SPACE</kbd> Jump</span>
+        <span class="ctrl-chip"><kbd>CLICK</kbd> Blocks &amp; Alembic (Vent Heat)</span>
+        <span class="ctrl-chip"><kbd>R</kbd> Restart</span>
+        <span class="ctrl-chip"><kbd>ESC</kbd> Pause</span>
+      </footer>
+
+      <!-- Mobile Touch Controls -->
+      <div id="touchControls" class="touch-controls hidden" aria-label="Touch Controls">
+        <div class="touch-pad-left">
+          <button id="touchLeft" class="touch-btn" aria-label="Move Left">◀</button>
+          <button id="touchRight" class="touch-btn" aria-label="Move Right">▶</button>
+        </div>
+        <div class="touch-pad-right">
+          <button id="touchVent" class="touch-btn touch-vent" aria-label="Vent Alembic">❄</button>
+          <button id="touchJump" class="touch-btn touch-jump" aria-label="Jump">▲</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
