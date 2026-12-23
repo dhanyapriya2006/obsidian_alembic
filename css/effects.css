@@ -1,0 +1,96 @@
+/* ============================================================================
+   OBSIDIAN ALEMBIC — Animations, Glows & Transitions
+   ============================================================================ */
+
+@keyframes panelPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes overheatPulse {
+  0%, 100% {
+    border-color: rgba(255, 68, 88, 0.55);
+    box-shadow: 0 0 12px rgba(255, 45, 70, 0.35), inset 0 1px 0 rgba(255, 160, 170, 0.2);
+  }
+  50% {
+    border-color: rgba(255, 120, 130, 0.98);
+    box-shadow: 0 0 26px rgba(255, 42, 70, 0.8), inset 0 0 14px rgba(255, 52, 76, 0.28);
+  }
+}
+
+@keyframes titleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes btnShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes carryGlow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes dangerBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.menu-panel,
+.modal-panel {
+  animation: panelPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.game-title {
+  animation: titleFloat 4.2s ease-in-out infinite;
+}
+
+.btn-primary {
+  background-size: 180% 180%;
+  animation: btnShimmer 5s ease infinite;
+}
+
+.heat-card.critical {
+  animation: overheatPulse 0.65s ease-in-out infinite;
+}
+
+.heat-card.critical .hud-value {
+  animation: dangerBlink 0.55s ease-in-out infinite;
+}
+
+.heat-card.hot {
+  border-color: rgba(255, 140, 58, 0.65);
+  box-shadow: 0 0 14px rgba(255, 120, 40, 0.32);
+}
+
+.carry-card.has-vapor {
+  border-color: rgba(54, 232, 255, 0.55);
+  animation: carryGlow 1.8s ease-in-out infinite;
+}
+
+.carry-card.has-purple {
+  border-color: rgba(183, 108, 255, 0.65);
+}
+
+.carry-card.has-orange {
+  border-color: rgba(255, 140, 58, 0.65);
+}
+
+.elixir-dot.filled-cyan,
+.elixir-dot.filled-purple,
+.elixir-dot.filled-orange {
+  transform: scale(1.08);
+}
+
+.stage-shake {
+  transition: transform 0.04s linear;
+}
