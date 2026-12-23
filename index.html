@@ -85,7 +85,143 @@
           <button id="touchJump" class="touch-btn touch-jump" aria-label="Jump">▲</button>
         </div>
       </div>
+
+      <!-- Main Menu Overlay -->
+      <section id="menuOverlay" class="overlay menu-overlay">
+        <div class="menu-panel">
+          <div class="menu-badge">VOLCANIC GLASS QUARRY · ARCADE</div>
+          <h1 class="game-title">
+            <span class="title-obsidian">OBSIDIAN</span>
+            <span class="title-alembic">ALEMBIC</span>
+          </h1>
+          <p class="menu-tagline">
+            Bridge molten chasms with opposite-polarity <strong class="pol-pos">(+)</strong> &amp; <strong class="pol-neg">(−)</strong> runes, harvest volatile vapors, and condense pure elixirs before the flask overheats.
+          </p>
+
+          <div class="menu-actions">
+            <button id="btnStartGame" class="btn btn-primary btn-lg">
+              <span>▶ START GAME</span>
+            </button>
+            <div class="level-select-row">
+              <button id="btnSelectLvl1" class="btn btn-ghost" data-level="0">Level 1 · Beginner</button>
+              <button id="btnSelectLvl2" class="btn btn-ghost" data-level="1">Level 2 · Advanced</button>
+            </div>
+          </div>
+
+          <div class="menu-controls-grid">
+            <div class="mini-ctrl"><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd><span>Move</span></div>
+            <div class="mini-ctrl"><kbd>SPACE</kbd><span>Jump</span></div>
+            <div class="mini-ctrl"><kbd>CLICK</kbd><span>Blocks &amp; Alembic</span></div>
+            <div class="mini-ctrl"><kbd>R</kbd> / <kbd>ESC</kbd><span>Restart / Pause</span></div>
+          </div>
+          <div class="polarity-legend">
+            <span class="legend-chip connect"><span class="pol-pos">+</span> ═ <span class="pol-neg">−</span> Bridge Connects</span>
+            <span class="legend-chip repel"><span class="pol-pos">+</span> ⚡ <span class="pol-pos">+</span> / <span class="pol-neg">−</span> ⚡ <span class="pol-neg">−</span> Repels</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="pauseOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <div class="modal-panel">
+          <div class="modal-eyebrow">QUARRY SUSPENDED</div>
+          <h2 id="pauseTitle" class="modal-title">PAUSED</h2>
+          <p class="modal-sub">Flask temperature is held steady while paused.</p>
+          <div class="modal-controls-summary">
+            <div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> Move</div>
+            <div><kbd>SPACE</kbd> Jump</div>
+            <div><kbd>CLICK</kbd> Drag Blocks &amp; Vent Alembic</div>
+            <div><kbd>R</kbd> Restart · <kbd>ESC</kbd> Resume</div>
+          </div>
+          <div class="modal-actions">
+            <button id="btnResume" class="btn btn-primary">▶ Resume</button>
+            <button id="btnRestartPause" class="btn btn-secondary">↻ Restart Level</button>
+            <button id="btnMenuPause" class="btn btn-ghost">⌂ Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Level Complete Overlay -->
+      <section id="levelCompleteOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lvlCompleteTitle">
+        <div class="modal-panel modal-success">
+          <div class="modal-eyebrow">ELIXIR CONDENSED</div>
+          <h2 id="lvlCompleteTitle" class="modal-title">LEVEL COMPLETE</h2>
+          <p id="lvlCompleteSub" class="modal-sub">Pure cyan elixir stabilized in the alembic.</p>
+          <div class="stats-grid">
+            <div class="stat-box"><span class="stat-label">TIME</span><span id="statLvlTime" class="stat-val">00:00</span></div>
+            <div class="stat-box"><span class="stat-label">PEAK TEMP</span><span id="statLvlHeat" class="stat-val">0°C</span></div>
+            <div class="stat-box"><span class="stat-label">BRIDGES</span><span id="statLvlBridges" class="stat-val">0</span></div>
+            <div class="stat-box"><span class="stat-label">LIVES LEFT</span><span id="statLvlLives" class="stat-val">3</span></div>
+          </div>
+          <div class="modal-actions">
+            <button id="btnNextLevel" class="btn btn-primary">Next Level ▶</button>
+            <button id="btnRestartComplete" class="btn btn-secondary">↻ Replay Level</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="gameOverOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+        <div class="modal-panel modal-danger">
+          <div id="gameOverEyebrow" class="modal-eyebrow">CONTAINMENT BREACH</div>
+          <h2 id="gameOverTitle" class="modal-title">GAME OVER</h2>
+          <p id="gameOverReason" class="modal-sub">The alembic flask overheated.</p>
+          <div class="stats-grid">
+            <div class="stat-box"><span class="stat-label">LEVEL</span><span id="statGoLevel" class="stat-val">1</span></div>
+            <div class="stat-box"><span class="stat-label">ELIXIRS</span><span id="statGoElixirs" class="stat-val">0 / 1</span></div>
+            <div class="stat-box"><span class="stat-label">TIME</span><span id="statGoTime" class="stat-val">00:00</span></div>
+            <div class="stat-box"><span class="stat-label">TEMP</span><span id="statGoHeat" class="stat-val">100°C</span></div>
+          </div>
+          <div class="modal-actions">
+            <button id="btnRestartGameOver" class="btn btn-primary">↻ Restart Level</button>
+            <button id="btnMenuGameOver" class="btn btn-ghost">⌂ Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Victory Overlay -->
+      <section id="victoryOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
+        <div class="modal-panel modal-victory">
+          <div class="modal-eyebrow">MASTER ALCHEMIST</div>
+          <h2 id="victoryTitle" class="modal-title">VICTORY!</h2>
+          <p class="modal-sub">You tamed the Obsidian Quarry and condensed every volatile vapor fraction into pure elixirs.</p>
+          <div class="elixir-showcase">
+            <span class="showcase-flask cyan">Cyan</span>
+            <span class="showcase-flask purple">Purple</span>
+            <span class="showcase-flask orange">Orange</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-box"><span class="stat-label">TOTAL TIME</span><span id="statVicTime" class="stat-val">00:00</span></div>
+            <div class="stat-box"><span class="stat-label">ELIXIRS</span><span id="statVicElixirs" class="stat-val">3 / 3</span></div>
+            <div class="stat-box"><span class="stat-label">BRIDGES</span><span id="statVicBridges" class="stat-val">0</span></div>
+            <div class="stat-box"><span class="stat-label">LIVES LEFT</span><span id="statVicLives" class="stat-val">3</span></div>
+          </div>
+          <div class="modal-actions">
+            <button id="btnPlayAgain" class="btn btn-primary btn-lg">▶ Play Again</button>
+            <button id="btnMenuVictory" class="btn btn-ghost">⌂ Main Menu</button>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
+
+  <!-- Game Scripts (Vanilla JS, ordered for GitHub Pages with zero build step) -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/entities/platform.js"></script>
+  <script src="js/entities/hazard.js"></script>
+  <script src="js/entities/block.js"></script>
+  <script src="js/entities/bridge.js"></script>
+  <script src="js/entities/alembic.js"></script>
+  <script src="js/entities/player.js"></script>
+  <script src="js/levels/level1.js"></script>
+  <script src="js/levels/level2.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
 </body>
 </html>
