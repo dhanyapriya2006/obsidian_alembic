@@ -24,14 +24,14 @@ OA.Levels[1] = {
     { id: "p2_r_low", x: 1005, y: 540, w: 243, h: 170, type: "obsidian" },
 
     // Left split-lane shattering glass ascent
-    { id: "p2_gl1", x: 332, y: 452, w: 126, h: 22, type: "glass", crackDuration: 1.05, respawnTime: 4.2, oneWay: true },
-    { id: "p2_gl2", x: 186, y: 368, w: 124, h: 22, type: "glass", crackDuration: 1.05, respawnTime: 4.2, oneWay: true },
+    { id: "p2_gl1", x: 332, y: 452, w: 126, h: 22, type: "glass", crackDuration: 1.25, respawnTime: 4.0, oneWay: true },
+    { id: "p2_gl2", x: 186, y: 368, w: 124, h: 22, type: "glass", crackDuration: 1.25, respawnTime: 4.0, oneWay: true },
     // Upper-left obsidian perch (Purple Vapor sanctuary)
     { id: "p2_ul", x: 26, y: 292, w: 162, h: 28, type: "obsidian" },
 
     // Right split-lane shattering glass ascent
-    { id: "p2_gr1", x: 822, y: 452, w: 126, h: 22, type: "glass", crackDuration: 1.05, respawnTime: 4.2, oneWay: true },
-    { id: "p2_gr2", x: 970, y: 368, w: 124, h: 22, type: "glass", crackDuration: 1.05, respawnTime: 4.2, oneWay: true },
+    { id: "p2_gr1", x: 822, y: 452, w: 126, h: 22, type: "glass", crackDuration: 1.25, respawnTime: 4.0, oneWay: true },
+    { id: "p2_gr2", x: 970, y: 368, w: 124, h: 22, type: "glass", crackDuration: 1.25, respawnTime: 4.0, oneWay: true },
     // Upper-right obsidian perch (Cryo Coolant station)
     { id: "p2_ur", x: 1092, y: 292, w: 162, h: 28, type: "obsidian" },
 
