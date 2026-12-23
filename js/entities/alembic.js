@@ -148,6 +148,7 @@ OA.Alembic = class Alembic {
     this.h = 104;
     this.hovered = false;
     this.ventFlash = 0;
+    this.ventCooldownRatio = 0;
     this.condenseFlash = 0;
     this.condensedColors = [];
     this.targetCount = 1;
@@ -326,6 +327,18 @@ OA.Alembic = class Alembic {
     ctx.strokeStyle = "#5c3b16";
     ctx.lineWidth = 1.5;
     ctx.stroke();
+
+    // Diegetic vent cooldown ring around bulb when recharging
+    if (!ventReady && this.ventCooldownRatio > 0) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(110, 240, 255, 0.85)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      const endAng = -Math.PI * 0.5 + (1 - this.ventCooldownRatio) * Math.PI * 2;
+      ctx.arc(0, -46, 36, -Math.PI * 0.5, endAng);
+      ctx.stroke();
+      ctx.restore();
+    }
 
     // Specular curved glass highlight
     ctx.strokeStyle = "rgba(255, 255, 255, 0.62)";

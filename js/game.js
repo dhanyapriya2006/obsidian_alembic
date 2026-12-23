@@ -453,7 +453,13 @@ OA.Game = {
     for (const sp of this.spawners) sp.update(dt);
     for (const b of this.blocks) b.update(dt);
     for (const br of this.bridges) br.update(dt);
+    // 9. Alembic Machine
     for (const v of this.vapors) v.update(dt);
+    this.alembic.ventCooldownRatio = OA.Utils.clamp(
+      this.ventCooldown / OA.CONFIG.HEAT_VENT_COOLDOWN,
+      0,
+      1
+    );
     this.alembic.update(dt, this.heat);
 
     // Build combined solid collider list (obsidian + unbroken glass + active bridges)
